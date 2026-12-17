@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App state lives in the browser: pure state transitions in `src/lib/labstock.ts`, React context + localStorage persistence in `src/lib/labstock-store.tsx`. Why: the user asked for localStorage persistence, no backend.
+- Read persisted state only in an effect (provider starts from seed data). Why: SSR must match the first client render.
